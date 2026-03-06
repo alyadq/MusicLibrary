@@ -8,7 +8,7 @@ import android.database.sqlite.SQLiteOpenHelper;
 import java.util.ArrayList;
 import java.util.List;
 
-public class DatabaseHelper extends SQLiteOpenHelper {
+public abstract class DatabaseHelper extends SQLiteOpenHelper {
     private static final String DATABASE_NAME = "music_player.db";
     private static final int DATABASE_VERSION = 1;
 
@@ -31,7 +31,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     private static final String COLUMN_ARTIST_ID = "id";
     private static final String COLUMN_ARTIST_NAME = "name";
     private static final String COLUMN_ARTIST_PHOTO = "photo";
-    private static final String TABLE_TRACKS = ;
+    private static final String TABLE_TRACKS = "table";
 
     public DatabaseHelper(Context context) {
         super(context, DATABASE_NAME, null, DATABASE_VERSION);
@@ -47,13 +47,8 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         db.execSQL(createPlaylistsTable);
 
         // Создание таблицы треков
-        String createTracksTable = "CREATE TABLE " + TABLE_TRACKS + "("
-                + COLUMN_TRACK_ID + " INTEGER PRIMARY KEY AUTOINCREMENT,"
-                + COLUMN_TRACK_TITLE + " TEXT,"
-                + COLUMN_TRACK_ARTIST + " TEXT,"
-                + COLUMN_TRACK_PATH + " TEXT,"
-                + COLUMN_TRACK_PLAYLIST_ID + " INTEGER,"
-                + COLUMN_TRACK_ORDER + " INTEGER" + ")";
+        String createTracksTable;
+        createTracksTable = String.format("CREATE TABLE %s(%s INTEGER PRIMARY KEY AUTOINCREMENT,%s TEXT,%s TEXT,%s TEXT,%s INTEGER,%s INTEGER)", TABLE_TRACKS, COLUMN_TRACK_ID, COLUMN_TRACK_TITLE, COLUMN_TRACK_ARTIST, COLUMN_TRACK_PATH, COLUMN_TRACK_PLAYLIST_ID, COLUMN_TRACK_ORDER);
         db.execSQL(createTracksTable);
 
         // Создание таблицы исполнителей
@@ -82,3 +77,5 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         ContentValues trackValues = new ContentValues();
         trackValues.put(COLUMN_TRACK_TITLE, "N95");
         trackValues.put(COLUMN_TRACK_ARTIST, "KENDRICK LAMAR");
+    }
+}
